@@ -18,6 +18,9 @@
         "refresh_interval": "{{refresh_interval}}",
         {% endif %}
         "codec": "{{codec | default('default')}}",
+        {% if default_pipeline %}
+        "default_pipeline": "{{default_pipeline}}",
+        {% endif %}
         {% if p_index_mode == "time_series" or p_index_mode == "logsdb" %}
         "mode": "{{p_index_mode}}",
         {% endif %}

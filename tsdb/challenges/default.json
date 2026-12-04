@@ -21,6 +21,28 @@
         },
         {%- endif -%}{# non-serverless-cluster-settings-marker-end #}
         {%- if ingest_mode is defined and ingest_mode == "data_stream" %}
+        {%- if default_pipeline %}
+        {
+          "name": "create-default-pipeline",
+          "tags": ["setup"],
+          "operation": {
+            "operation-type": "put-pipeline",
+            "id": "{{default_pipeline}}",
+            "body": {
+              "description": "Does nothing to a document, so that what is measured is a document going through ingest",
+              "processors": [
+                {
+                  "remove": {
+                    "field": "field_that_is_not_there",
+                    "ignore_missing": true
+                  }
+                }
+              ]
+            },
+            "include-in-reporting": false
+          }
+        },
+        {%- endif %}
         {
           "name": "create-all-templates",
           "tags": ["setup"],
